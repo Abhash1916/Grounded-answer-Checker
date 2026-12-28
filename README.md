@@ -1,5 +1,7 @@
 # Grounded or Not
 
+**Live demo:** [Open Grounded Answer Checker on Vercel](https://grounded-answer-checker-fawn.vercel.app)
+
 A local Python CLI and browser interface that check whether an answer’s claims are supported by a reference document. Each claim receives a verdict, relevant reference evidence when available, and an explanation.
 
 ## Problem and approach
