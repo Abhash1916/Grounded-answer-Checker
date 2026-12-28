@@ -1,6 +1,6 @@
 # Grounded or Not
 
-A local Python CLI that checks whether an answer’s claims are supported by a reference document. Each claim receives a verdict, relevant reference evidence when available, and an explanation.
+A local Python CLI and browser interface that check whether an answer’s claims are supported by a reference document. Each claim receives a verdict, relevant reference evidence when available, and an explanation.
 
 ## Problem and approach
 
@@ -8,7 +8,7 @@ An answer can repeat a document’s vocabulary while changing a deadline, revers
 
 ## Technology stack
 
-Python 3.11+, the standard library and argparse provide the application. Pytest is the only direct development dependency.
+Python 3.11+, the standard library and argparse provide the checker and local server. Document import uses pypdf, python-docx and python-pptx. ReportLab generates PDF reports. Pytest is used for testing.
 
 ## Features
 
@@ -18,6 +18,8 @@ Python 3.11+, the standard library and argparse provide the application. Pytest 
 - Evidence ranking, checks for changed values and polarity, and conservative handling of compound claims
 - Readable terminal output and JSON results
 - Offline runtime with no API keys, database or external services
+- Local file import for PDF, DOCX, PPTX, TXT, Markdown and CSV
+- File replacement and removal, upload progress, and PDF and JSON evaluation downloads
 
 ## Architecture
 
@@ -44,6 +46,13 @@ src/grounded_checker/
   verdict.py
   text_processor.py
   models.py
+  document_import.py
+  reporting.py
+web/
+  index.html
+  styles.css
+  app.js
+  favicon.svg
 examples/
   reference_policy.txt
   supported_case.txt
@@ -57,6 +66,7 @@ tests/
   test_qa_cli.py
   test_qa_scenarios.py
 main.py
+web_app.py
 requirements.txt
 README.md
 .gitignore
@@ -66,7 +76,7 @@ QA_REPORT.md
 
 ## Installation
 
-Use Python 3.11 or newer. The application uses only the standard library. The requirements file installs pytest for testing.
+Use Python 3.11 or newer. The requirements file installs the document import libraries and pytest for testing.
 
 On Windows PowerShell
 
@@ -85,6 +95,26 @@ python3 -m venv .venv
 Installation of pytest requires access to a package source or a local wheel cache. Running the checker itself requires no internet connection. If Python is installed under a different command, substitute its executable path.
 
 ## Usage
+
+### Local browser interface
+
+From the project root, start the standard-library server
+
+```powershell
+.\.venv\Scripts\python.exe web_app.py --port 8000
+```
+
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Paste the reference and answer or select **Upload file** on either card. Each card uses one source at a time. Uploaded text is shown read-only until you remove or replace the file. Removing it restores the previous manual draft. A failed replacement leaves the previous source intact.
+
+Select **Check Answer** to evaluate the current inputs. The results include an overall verdict and individual assessments. Use **Download report as PDF** or **Export results as JSON** to download the evaluated snapshot. Editing or replacing an input clears stale results. Use **Load example** for a sample or **Reset** to clear the form. Stop the server with Ctrl+C. The server listens only on the loopback interface and is intended for local use.
+
+Uploads support PDF, DOCX, PPTX, UTF-8 or UTF-16 TXT, Markdown and CSV files up to 10 MB. Extracted text must fit the field limit of 100,000 reference characters or 30,000 answer characters. PDFs are limited to 200 pages. Legacy DOC/PPT files must be saved as DOCX/PPTX first. Scanned PDFs and images need OCR before import. Password-protected files are unsupported. The importer extracts text, including Word and slide tables, and does not interpret charts or preserve layout.
+
+On macOS or Linux, use `.venv/bin/python web_app.py --port 8000`. The web interface uses the same `check_answer` function as the CLI. The document import libraries are required for PDF and Office uploads.
+
+The overall verdict is SUPPORTED when every claim is supported, UNSUPPORTED when every claim is unsupported, and PARTIALLY_SUPPORTED otherwise. JSON retains the full text. PDF font coverage depends on the included font and may be limited for some scripts.
+
+### Command line
 
 The examples below use `python` for an available Python 3.11+ executable. You can also use the virtual environment executable shown above.
 

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grounded · Answer Checker</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M8 7h12l5 5v13H8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M19 7v6h6M12 18l3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span>Grounded<span class="brand-light"> / Checker</span></span>
+      </div>
+      <span class="local"><span class="dot"></span> Local workspace</span>
+    </div>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="eyebrow"><span class="eyebrow-line"></span> EVIDENCE WORKSPACE</div>
+      <h1>Answer checker</h1>
+      <p>Check an AI answer against a reference document and inspect the evidence behind each verdict.</p>
+    </section>
+    <form id="checker-form" novalidate>
+      <div class="section-heading">
+        <div><span class="section-kicker">01 / INPUT</span><h2>Source material</h2></div>
+        <button type="button" class="link-button" id="example">Load example <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="input-grid">
+        <div class="input-card">
+          <div class="card-heading"><span class="number">01</span><label for="reference">Reference document</label></div>
+          <p id="reference-help">The source of truth for this check.</p>
+          <div class="upload-row">
+            <button type="button" class="upload-label" id="reference-upload">Upload file</button>
+            <button type="button" class="remove-file" id="reference-remove" hidden>Remove</button>
+            <input id="reference-file" type="file" accept=".pdf,.docx,.pptx,.txt,.md,.csv" hidden>
+            <span id="reference-file-help">PDF, DOCX, PPTX, TXT, MD, CSV · up to 10 MB</span>
+          </div>
+          <progress id="reference-progress" max="100" hidden aria-label="Reference upload progress"></progress>
+          <p class="file-info" id="reference-file-info" hidden></p>
+          <p class="import-status" id="reference-import-status" role="status"></p>
+          <textarea id="reference" maxlength="100000" placeholder="Paste the reference document here…" aria-describedby="reference-help reference-error" required></textarea>
+          <div class="field-footer"><span class="field-error" id="reference-error"></span><span id="reference-count">0 characters</span></div>
+        </div>
+        <div class="input-card">
+          <div class="card-heading"><span class="number">02</span><label for="answer">AI-generated answer</label></div>
+          <p id="answer-help">The answer you want to evaluate.</p>
+          <div class="upload-row">
+            <button type="button" class="upload-label" id="answer-upload">Upload file</button>
+            <button type="button" class="remove-file" id="answer-remove" hidden>Remove</button>
+            <input id="answer-file" type="file" accept=".pdf,.docx,.pptx,.txt,.md,.csv" hidden>
+            <span id="answer-file-help">PDF, DOCX, PPTX, TXT, MD, CSV · up to 10 MB</span>
+          </div>
+          <progress id="answer-progress" max="100" hidden aria-label="Answer upload progress"></progress>
+          <p class="file-info" id="answer-file-info" hidden></p>
+          <p class="import-status" id="answer-import-status" role="status"></p>
+          <textarea id="answer" maxlength="30000" placeholder="Paste the AI-generated answer here…" aria-describedby="answer-help answer-error" required></textarea>
+          <div class="field-footer"><span class="field-error" id="answer-error"></span><span id="answer-count">0 characters</span></div>
+        </div>
+      </div>
+      <div class="actions">
+        <div class="action-buttons">
+          <button class="primary" id="check" type="submit"><span class="spinner" aria-hidden="true"></span><span id="check-label">Check Answer</span></button>
+          <button class="secondary" id="reset-button" type="button">Reset</button>
+        </div>
+        <span class="privacy">Processed locally on this computer</span>
+      </div>
+      <p id="request-error" class="request-error" role="alert" hidden></p>
+    </form>
+    <section class="results" aria-labelledby="results-title" aria-live="polite">
+      <div class="section-heading">
+        <div><span class="section-kicker">02 / OUTPUT</span><h2 id="results-title">Claim assessments</h2></div>
+      </div>
+      <div id="empty-state" class="empty-state">
+        <span class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M9 5h11l5 5v17H9zM19 5v6h6M13 16h8M13 20h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div><strong>No assessments yet</strong><p>Enter both texts and select Check Answer to see the results.</p></div>
+      </div>
+      <div id="result-content" hidden>
+        <div class="report-toolbar">
+          <p id="overall-verdict" class="overall-verdict"></p>
+          <div class="action-buttons">
+            <button type="button" class="secondary" id="download-pdf">Download report as PDF</button>
+            <button type="button" class="secondary" id="download-json">Export results as JSON</button>
+          </div>
+        </div>
+        <p id="download-status" role="status" class="import-status"></p>
+        <div id="summary" class="summary"></div>
+        <div id="assessments" class="assessments"></div>
+      </div>
+    </section>
+  </main>
+  <footer>Grounded Answer Checker <span>·</span> Local evidence review</footer>
+</body>
+</html>

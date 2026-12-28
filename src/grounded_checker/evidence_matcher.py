@@ -56,7 +56,7 @@ def compare_sentence(claim: str, evidence: str) -> Match:
     if (_without_negation(polarity_left) == _without_negation(polarity_right)
             and set(polarity_left) & _NEGATION != set(polarity_right) & _NEGATION):
         return Match(evidence, "conflict", "The reference and claim disagree on negation.", ratio)
-    if _values(left) != _values(right) and len(common) >= 2:
+    if _values(left) != _values(right) and common:
         # Compare wording with values masked to distinguish a changed fact from an added detail.
         def mask(tokens: tuple[str, ...]) -> tuple[str, ...]:
             return tuple("<value>" if any(c.isdigit() for c in token) and _is_fact_value(tokens, index)
