@@ -65,6 +65,9 @@ class CheckerHandler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:
         if not self._local_request():
             return
+        if urlsplit(self.path).path == "/api/config":
+            self._json(200, {"upload_limit": MAX_FILE_BYTES, "hosted": False})
+            return
         asset = STATIC.get(urlsplit(self.path).path)
         if not asset:
             self._json(404, {"error": "Not found."})

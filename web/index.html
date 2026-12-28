@@ -17,7 +17,7 @@
         </span>
         <span>Grounded<span class="brand-light"> / Checker</span></span>
       </div>
-      <span class="local"><span class="dot"></span> Local workspace</span>
+      <span class="local"><span class="dot"></span> <span id="workspace-label">Evidence workspace</span></span>
     </div>
   </header>
   <main>
@@ -39,7 +39,7 @@
             <button type="button" class="upload-label" id="reference-upload">Upload file</button>
             <button type="button" class="remove-file" id="reference-remove" hidden>Remove</button>
             <input id="reference-file" type="file" accept=".pdf,.docx,.pptx,.txt,.md,.csv" hidden>
-            <span id="reference-file-help">PDF, DOCX, PPTX, TXT, MD, CSV · up to 10 MB</span>
+            <span id="reference-file-help">PDF, DOCX, PPTX, TXT, MD, CSV · up to 4 MB</span>
           </div>
           <progress id="reference-progress" max="100" hidden aria-label="Reference upload progress"></progress>
           <p class="file-info" id="reference-file-info" hidden></p>
@@ -54,7 +54,7 @@
             <button type="button" class="upload-label" id="answer-upload">Upload file</button>
             <button type="button" class="remove-file" id="answer-remove" hidden>Remove</button>
             <input id="answer-file" type="file" accept=".pdf,.docx,.pptx,.txt,.md,.csv" hidden>
-            <span id="answer-file-help">PDF, DOCX, PPTX, TXT, MD, CSV · up to 10 MB</span>
+            <span id="answer-file-help">PDF, DOCX, PPTX, TXT, MD, CSV · up to 4 MB</span>
           </div>
           <progress id="answer-progress" max="100" hidden aria-label="Answer upload progress"></progress>
           <p class="file-info" id="answer-file-info" hidden></p>
@@ -68,7 +68,7 @@
           <button class="primary" id="check" type="submit"><span class="spinner" aria-hidden="true"></span><span id="check-label">Check Answer</span></button>
           <button class="secondary" id="reset-button" type="button">Reset</button>
         </div>
-        <span class="privacy">Processed locally on this computer</span>
+        <span class="privacy" id="privacy-label">Documents are sent for processing.</span>
       </div>
       <p id="request-error" class="request-error" role="alert" hidden></p>
     </form>
@@ -96,6 +96,6 @@
       </div>
     </section>
   </main>
-  <footer>Grounded Answer Checker <span>·</span> Local evidence review</footer>
+  <footer>Grounded Answer Checker <span>·</span> Evidence review</footer>
 </body>
 </html>

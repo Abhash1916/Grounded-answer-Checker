@@ -16,3 +16,6 @@ venv/
 dist/
 build/
 .coverage
+.vercel/
+
+.vercel

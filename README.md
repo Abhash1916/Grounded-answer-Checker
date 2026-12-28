@@ -96,6 +96,12 @@ Installation of pytest requires access to a package source or a local wheel cach
 
 ## Usage
 
+The hosted version is available at [Grounded Answer Checker](https://grounded-answer-checker-fawn.vercel.app).
+The Vercel deployment uses `app.py` as its Flask entry point. Import the repository into Vercel with the Flask
+framework preset, or run `vercel deploy --prod` from the project root after signing in.
+Hosted inputs are sent to Vercel for processing. Hosted uploads are limited to 4 MB to fit the default
+Vercel Function request limit. The local server supports 10 MB uploads.
+
 ### Local browser interface
 
 From the project root, start the standard-library server

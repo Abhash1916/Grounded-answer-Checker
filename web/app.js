@@ -5,7 +5,7 @@ const form = byId("checker-form");
 const targets = ["reference", "answer"];
 const fields = Object.fromEntries(targets.map((target) => [target, byId(target)]));
 const uploads = Object.fromEntries(targets.map((target) => [target, { file: null, draft: "" }]));
-const maxFileBytes = 10 * 1024 * 1024;
+let maxFileBytes = 4 * 1024 * 1024;
 const allowed = new Set(["pdf", "docx", "pptx", "txt", "md", "csv"]);
 let checking = null;
 let importing = null;
@@ -117,10 +117,10 @@ function uploadRequest(file, target, signal) {
         if (xhr.status >= 200 && xhr.status < 300) resolve(data.text);
         else reject(new Error(data.error || "Import failed."));
       } catch {
-        reject(new Error("The local server returned an invalid response."));
+        reject(new Error("The server returned an invalid response."));
       }
     };
-    xhr.onerror = () => reject(new Error("Cannot reach the local server."));
+    xhr.onerror = () => reject(new Error("Cannot reach the server."));
     xhr.onabort = () => reject(new DOMException("Upload cancelled.", "AbortError"));
     signal.addEventListener("abort", () => xhr.abort(), { once: true });
     xhr.send(file);
@@ -138,7 +138,7 @@ async function importFile(target) {
     return;
   }
   if (!file.size || file.size > maxFileBytes) {
-    importStatus(target, "Choose a non-empty file no larger than 10 MB.", true);
+    importStatus(target, "Choose a non-empty file no larger than " + formatSize(maxFileBytes) + ".", true);
     return;
   }
   const controller = new AbortController();
@@ -337,3 +337,17 @@ byId("example").addEventListener("click", () => {
 
 syncControls();
 updateCounts();
+
+fetch("/api/config").then((response) => {
+  if (!response.ok) throw new Error("Configuration unavailable.");
+  return response.json();
+}).then((config) => {
+  if (Number.isSafeInteger(config.upload_limit) && config.upload_limit > 0) {
+    maxFileBytes = config.upload_limit;
+    for (const target of targets) {
+      byId(target + "-file-help").textContent = "PDF, DOCX, PPTX, TXT, MD, CSV · up to " + (maxFileBytes / 1024 / 1024) + " MB";
+    }
+  }
+  byId("workspace-label").textContent = config.hosted ? "Online workspace" : "Local workspace";
+  byId("privacy-label").textContent = config.hosted ? "Inputs are sent to the hosted checker for processing." : "Processed locally on this computer";
+}).catch(() => {});
